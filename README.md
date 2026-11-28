@@ -10,6 +10,8 @@ A structured repository documenting automation testing frameworks, scripts, and 
 | :--- | :--- | :--- | :--- | :--- |
 | [`OHRM_POMSampleDesign`](./OHRM_POMSampleDesign) | [OrangeHRM Demo](https://opensource-demo.orangehrmlive.com) | Playwright (`@playwright/test` `^1.65.1`), JavaScript | Layered Page Object Model (POM) | Completed |
 | [`ATExercise_RegistrationPOMdesign`](./ATExercise_RegistrationPOMdesign) | [Automation Exercise](https://www.automationexercise.com/) | Playwright (`@playwright/test` `^1.65.1`), JavaScript | Layered POM with Inheritance & CI | Completed |
+| [`POM_Pattern_Task2`](./POM_Pattern_Task2) | [The Internet — Dynamic Loading](https://the-internet.herokuapp.com/dynamic_loading/1) | Playwright (`@playwright/test` `^1.65.1`), JavaScript | Layered POM (Dynamic Wait Handling) & CI | Completed |
+| [`POM_Pattern_Task3`](./POM_Pattern_Task3) | [The Internet — Multiple Windows](https://the-internet.herokuapp.com/windows) | Playwright (`@playwright/test` `^1.65.1`), JavaScript | Layered POM (Multi-Tab `Promise.all`) & CI | Completed |
 
 ---
 
@@ -58,6 +60,39 @@ Automation-Testing-Internship-log/
 │   ├── package-lock.json
 │   ├── playwright.config.js                    # Playwright config (Chromium, HTML reporter)
 │   └── README.md                               # Detailed framework documentation
+├── POM_Pattern_Task2/
+│   ├── .github/workflows/playwright.yml        # GitHub Actions CI workflow
+│   ├── tests/
+│   │   ├── BaseLibrary/
+│   │   │   └── BaseClass.spec.js               # Navigation & teardown wrapper
+│   │   ├── PageObject/
+│   │   │   └── DynamicLoadingPage.spec.js      # Dynamic loading locators
+│   │   ├── PageAction/
+│   │   │   └── DynamicLoadingAction.spec.js    # Dynamic loading actions & visibility wait
+│   │   ├── PageScript/
+│   │   │   └── task2-dynamic.spec.js           # Dynamic loading test script
+│   │   └── example.spec.js                     # Default Playwright sample test
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── playwright.config.js                    # Playwright config (Chromium/Firefox/WebKit, video: 'on')
+│   └── README.md                               # Detailed framework documentation
+├── POM_Pattern_Task3/
+│   ├── .github/workflows/playwright.yml        # GitHub Actions CI workflow
+│   ├── e2e/example.spec.js                     # Additional Playwright sample spec
+│   ├── tests/
+│   │   ├── BaseLibrary/
+│   │   │   └── BaseClass.spec.js               # Manual Chromium launch, context/page & close
+│   │   ├── PageObject/
+│   │   │   └── ClickPageObject.spec.js         # Link & New Window heading locators
+│   │   ├── PageAction/
+│   │   │   └── ClickPageAction.spec.js         # Multi-tab Promise.all handler
+│   │   ├── PageScript/
+│   │   │   └── ClickPageScript.Spec.js         # New tab handling test script
+│   │   └── example.spec.js                     # Default Playwright sample test
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── playwright.config.js                    # Playwright config (Chromium/Firefox/WebKit, video: 'on')
+│   └── README.md                               # Detailed framework documentation
 └── README.md
 ```
 
@@ -96,6 +131,34 @@ An end-to-end Playwright test automation framework for **Automation Exercise** b
 
 ---
 
+### 3. POM_Pattern_Task2
+
+A Playwright POM automation project targeting **The Internet — Dynamic Loading** (`dynamic_loading/1`), demonstrating explicit visibility waiting on dynamically rendered elements.
+
+#### Automated Test Coverage
+
+| # | Module / Operation | Test Script | Summary |
+| :-: | :--- | :--- | :--- |
+| 1 | **Dynamic Loading** | `task2-dynamic.spec.js` | Clicks **Start**, waits for `#finish h4` to become visible, and asserts the text equals `Hello World!`. |
+
+> For full details and usage, see [`POM_Pattern_Task2/README.md`](./POM_Pattern_Task2/README.md).
+
+---
+
+### 4. POM_Pattern_Task3
+
+A Playwright POM automation project targeting **The Internet — Multiple Windows** (`/windows`), demonstrating multi-tab handling using `Promise.all` with `waitForEvent('page')`.
+
+#### Automated Test Coverage
+
+| # | Module / Operation | Test Script | Summary |
+| :-: | :--- | :--- | :--- |
+| 1 | **New Tab Handling** | `ClickPageScript.Spec.js` | Opens a new browser tab by clicking **Click Here**, waits for load state, and verifies the `New Window` heading. |
+
+> For full details and usage, see [`POM_Pattern_Task3/README.md`](./POM_Pattern_Task3/README.md).
+
+---
+
 ## Getting Started
 
 ### Prerequisites
@@ -109,7 +172,7 @@ An end-to-end Playwright test automation framework for **Automation Exercise** b
    git clone https://github.com/anujkandalkar/Automation-Testing-Internship-log.git
    cd Automation-Testing-Internship-log/<project-folder>
    ```
-   *(Replace `<project-folder>` with `OHRM_POMSampleDesign` or `ATExercise_RegistrationPOMdesign`.)*
+   *(Replace `<project-folder>` with `OHRM_POMSampleDesign`, `ATExercise_RegistrationPOMdesign`, `POM_Pattern_Task2`, or `POM_Pattern_Task3`.)*
 
 2. **Install dependencies and Playwright browsers:**
    ```bash
@@ -119,7 +182,7 @@ An end-to-end Playwright test automation framework for **Automation Exercise** b
 
 3. **Run the test suite:**
    ```bash
-   # Run all tests (headless Chromium)
+   # Run all tests (headless)
    npx playwright test
 
    # Run all tests in headed mode
