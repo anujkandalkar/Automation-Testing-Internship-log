@@ -12,6 +12,7 @@ A structured repository documenting automation testing frameworks, scripts, and 
 | [`ATExercise_RegistrationPOMdesign`](./ATExercise_RegistrationPOMdesign) | [Automation Exercise](https://www.automationexercise.com/) | Playwright (`@playwright/test` `^1.65.1`), JavaScript | Layered POM with Inheritance & CI | Completed |
 | [`POM_Pattern_Task2`](./POM_Pattern_Task2) | [The Internet — Dynamic Loading](https://the-internet.herokuapp.com/dynamic_loading/1) | Playwright (`@playwright/test` `^1.65.1`), JavaScript | Layered POM (Dynamic Wait Handling) & CI | Completed |
 | [`POM_Pattern_Task3`](./POM_Pattern_Task3) | [The Internet — Multiple Windows](https://the-internet.herokuapp.com/windows) | Playwright (`@playwright/test` `^1.65.1`), JavaScript | Layered POM (Multi-Tab `Promise.all`) & CI | Completed |
+| [`Playwright-api-lab`](./Playwright-api-lab) | [Restful-Booker API](https://restful-booker.herokuapp.com) | Playwright (`@playwright/test` `^1.65.1`), JavaScript | API Testing (`request` fixture, Serial CRUD) & CI | Completed |
 
 ---
 
@@ -93,6 +94,14 @@ Automation-Testing-Internship-log/
 │   ├── package-lock.json
 │   ├── playwright.config.js                    # Playwright config (Chromium/Firefox/WebKit, video: 'on')
 │   └── README.md                               # Detailed framework documentation
+├── Playwright-api-lab/
+│   ├── .github/workflows/playwright.yml        # GitHub Actions CI workflow
+│   ├── tests/api/
+│   │   └── week3-migration.spec.js             # Sequential Booking API CRUD, schema & negative tests
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── playwright.config.js                    # API-Suite config (baseURL, JSON headers, sequential)
+│   └── README.md                               # Detailed API suite documentation
 └── README.md
 ```
 
@@ -159,6 +168,20 @@ A Playwright POM automation project targeting **The Internet — Multiple Window
 
 ---
 
+### 5. Playwright-api-lab
+
+A Playwright API testing suite targeting **Restful-Booker** (`https://restful-booker.herokuapp.com`), migrating a sequential Postman workflow into Playwright's `APIRequestContext` (`request` fixture) with schema validation and negative testing.
+
+#### Automated API Test Coverage
+
+| # | Module / Operation | Test Script | Summary |
+| :-: | :--- | :--- | :--- |
+| 1 | **Booking API CRUD & Auth** | `week3-migration.spec.js` | Authenticates via `POST /auth`, creates a booking (`POST`), validates schema (`GET`), updates price/checkout (`PUT`), verifies `403` on unauthenticated `DELETE`, and deletes + verifies `404`. |
+
+> For full endpoint details and usage, see [`Playwright-api-lab/README.md`](./Playwright-api-lab/README.md).
+
+---
+
 ## Getting Started
 
 ### Prerequisites
@@ -172,7 +195,7 @@ A Playwright POM automation project targeting **The Internet — Multiple Window
    git clone https://github.com/anujkandalkar/Automation-Testing-Internship-log.git
    cd Automation-Testing-Internship-log/<project-folder>
    ```
-   *(Replace `<project-folder>` with `OHRM_POMSampleDesign`, `ATExercise_RegistrationPOMdesign`, `POM_Pattern_Task2`, or `POM_Pattern_Task3`.)*
+   *(Replace `<project-folder>` with `OHRM_POMSampleDesign`, `ATExercise_RegistrationPOMdesign`, `POM_Pattern_Task2`, `POM_Pattern_Task3`, or `Playwright-api-lab`.)*
 
 2. **Install dependencies and Playwright browsers:**
    ```bash
