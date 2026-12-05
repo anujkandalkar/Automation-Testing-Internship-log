@@ -1,4 +1,4 @@
-# Automation-Testing-Internship-log
+![alt text](image.png)# Automation-Testing-Internship-log
 
 A structured repository documenting automation testing frameworks, scripts, and hands-on projects developed during my Automation Testing Internship.
 
@@ -102,6 +102,7 @@ Automation-Testing-Internship-log/
 │   ├── package-lock.json
 │   ├── playwright.config.js                    # API-Suite config (baseURL, JSON headers, sequential)
 │   └── README.md                               # Detailed API suite documentation
+├── Jenkinsfile                                 # Jenkins declarative pipeline for OHRM_POMSampleDesign
 └── README.md
 ```
 
@@ -217,6 +218,18 @@ A Playwright API testing suite targeting **Restful-Booker** (`https://restful-bo
    # View the HTML test report
    npx playwright show-report
    ```
+
+---
+
+## CI/CD — Running with Jenkins
+
+The repository includes a declarative [`Jenkinsfile`](./Jenkinsfile) configured to run **`OHRM_POMSampleDesign`** in Jenkins:
+
+1. **Checkout Code** — Clones the repository from GitHub (`checkout scm`).
+2. **Check Environment** — Verifies `node`, `npm`, and `git` versions.
+3. **Install Dependencies** — Runs `npm ci` inside `OHRM_POMSampleDesign`.
+4. **Install Playwright Browser** — Runs `npx playwright install chromium`.
+5. **Execute Playwright Tests** — Runs `npx playwright test` and archives `playwright-report/**` and `test-results/**` as build artifacts.
 
 ---
 
