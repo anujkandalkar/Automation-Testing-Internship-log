@@ -8,6 +8,9 @@ A Playwright end-to-end test automation framework for **OrangeHRM** (`https://op
 
 ```text
 OHRM_POMSampleDesign/
+├── .github/
+│   └── workflows/
+│       └── playwright.yml                  # GitHub Actions CI workflow
 ├── tests/
 │   ├── BaseLibrary/
 │   │   └── BaseClass.spec.js               # Base class wrapping browser navigation & teardown
@@ -29,7 +32,7 @@ OHRM_POMSampleDesign/
 ├── .gitignore
 ├── package.json
 ├── package-lock.json
-├── playwright.config.js                    # Playwright config (testDir: './tests/TestScripts')
+├── playwright.config.js                    # Playwright config (testDir: './tests/TestScripts', 60s timeout)
 └── README.md
 ```
 

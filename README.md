@@ -1,4 +1,4 @@
-![alt text](image.png)# Automation-Testing-Internship-log
+# Automation-Testing-Internship-log
 
 A structured repository documenting automation testing frameworks, scripts, and hands-on projects developed during my Automation Testing Internship.
 
@@ -8,11 +8,12 @@ A structured repository documenting automation testing frameworks, scripts, and 
 
 | Project | Target Application | Framework & Language | Architecture | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| [`OHRM_POMSampleDesign`](./OHRM_POMSampleDesign) | [OrangeHRM Demo](https://opensource-demo.orangehrmlive.com) | Playwright (`@playwright/test` `^1.65.1`), JavaScript | Layered Page Object Model (POM) | Completed |
+| [`OHRM_POMSampleDesign`](./OHRM_POMSampleDesign) | [OrangeHRM Demo](https://opensource-demo.orangehrmlive.com) | Playwright (`@playwright/test` `^1.65.1`), JavaScript | Layered Page Object Model (POM) & CI | Completed |
 | [`ATExercise_RegistrationPOMdesign`](./ATExercise_RegistrationPOMdesign) | [Automation Exercise](https://www.automationexercise.com/) | Playwright (`@playwright/test` `^1.65.1`), JavaScript | Layered POM with Inheritance & CI | Completed |
 | [`POM_Pattern_Task2`](./POM_Pattern_Task2) | [The Internet — Dynamic Loading](https://the-internet.herokuapp.com/dynamic_loading/1) | Playwright (`@playwright/test` `^1.65.1`), JavaScript | Layered POM (Dynamic Wait Handling) & CI | Completed |
 | [`POM_Pattern_Task3`](./POM_Pattern_Task3) | [The Internet — Multiple Windows](https://the-internet.herokuapp.com/windows) | Playwright (`@playwright/test` `^1.65.1`), JavaScript | Layered POM (Multi-Tab `Promise.all`) & CI | Completed |
 | [`Playwright-api-lab`](./Playwright-api-lab) | [Restful-Booker API](https://restful-booker.herokuapp.com) | Playwright (`@playwright/test` `^1.65.1`), JavaScript | API Testing (`request` fixture, Serial CRUD) & CI | Completed |
+| [`SauceDemo_POM_Pattern`](./SauceDemo_POM_Pattern) | [Sauce Demo](https://www.saucedemo.com/) | Playwright (`@playwright/test` `^1.65.2`), JavaScript | Layered POM with Screenshot Hook & CI | Completed |
 
 ---
 
@@ -39,6 +40,7 @@ Automation-Testing-Internship-log/
 │   ├── playwright.config.js                    # Playwright config (Chromium, 90s timeout, video: 'on')
 │   └── README.md                               # Detailed framework documentation
 ├── OHRM_POMSampleDesign/
+│   ├── .github/workflows/playwright.yml        # GitHub Actions CI workflow
 │   ├── tests/
 │   │   ├── BaseLibrary/
 │   │   │   └── BaseClass.spec.js               # Browser launch, navigation & teardown wrapper
@@ -79,7 +81,6 @@ Automation-Testing-Internship-log/
 │   └── README.md                               # Detailed framework documentation
 ├── POM_Pattern_Task3/
 │   ├── .github/workflows/playwright.yml        # GitHub Actions CI workflow
-│   ├── e2e/example.spec.js                     # Additional Playwright sample spec
 │   ├── tests/
 │   │   ├── BaseLibrary/
 │   │   │   └── BaseClass.spec.js               # Manual Chromium launch, context/page & close
@@ -102,6 +103,28 @@ Automation-Testing-Internship-log/
 │   ├── package-lock.json
 │   ├── playwright.config.js                    # API-Suite config (baseURL, JSON headers, sequential)
 │   └── README.md                               # Detailed API suite documentation
+├── SauceDemo_POM_Pattern/
+│   ├── .github/workflows/playwright.yml        # GitHub Actions CI workflow
+│   ├── screenshots/
+│   │   └── Add to Cart test.png                # Full-page screenshot captured by afterEach hook
+│   ├── tests/
+│   │   ├── BaseLibrary/
+│   │   │   └── BaseLibrary.spec.js             # Browser launch & teardown wrapper
+│   │   ├── PageObjects/
+│   │   │   ├── LoginPageObject.spec.js         # Login page locators
+│   │   │   └── AddToCartObject.spec.js         # Cart, checkout & confirmation locators
+│   │   ├── PageActions/
+│   │   │   ├── LoginPageAction.spec.js         # Login page actions
+│   │   │   └── AddToCartAction.spec.js         # Add to cart & checkout actions
+│   │   ├── TestScript/
+│   │   │   ├── LoginPageScript.spec.js         # Login scenario
+│   │   │   └── AddToCartScript.spec.js         # End-to-end add to cart & checkout scenario
+│   │   ├── Screenshot.js                       # Global afterEach full-page screenshot hook
+│   │   └── example.spec.js                     # Default Playwright sample test
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── playwright.config.js                    # Playwright config (Chromium/Firefox/WebKit, HTML reporter)
+│   └── README.md                               # Detailed framework documentation
 ├── Jenkinsfile                                 # Jenkins declarative pipeline for OHRM_POMSampleDesign
 └── README.md
 ```
@@ -183,6 +206,21 @@ A Playwright API testing suite targeting **Restful-Booker** (`https://restful-bo
 
 ---
 
+### 6. SauceDemo_POM_Pattern
+
+A Playwright POM automation framework for **Sauce Demo** (`https://www.saucedemo.com/`) built in JavaScript with a layered architecture (`BaseLibrary` → `PageObjects` → `PageActions` → `TestScript`) and an `afterEach` full-page screenshot hook (`Screenshot.js`).
+
+#### Automated Test Coverage
+
+| # | Module / Operation | Test Script | Summary |
+| :-: | :--- | :--- | :--- |
+| 1 | **Login** | `LoginPageScript.spec.js` | Launches Sauce Demo and logs in with `standard_user` / `secret_sauce`. |
+| 2 | **Add to Cart & Checkout** | `AddToCartScript.spec.js` | Logs in, adds **Sauce Labs Fleece Jacket** to the cart, completes checkout, asserts `Thank you for your order!`, and saves a full-page screenshot. |
+
+> For full details and usage, see [`SauceDemo_POM_Pattern/README.md`](./SauceDemo_POM_Pattern/README.md).
+
+---
+
 ## Getting Started
 
 ### Prerequisites
@@ -196,7 +234,7 @@ A Playwright API testing suite targeting **Restful-Booker** (`https://restful-bo
    git clone https://github.com/anujkandalkar/Automation-Testing-Internship-log.git
    cd Automation-Testing-Internship-log/<project-folder>
    ```
-   *(Replace `<project-folder>` with `OHRM_POMSampleDesign`, `ATExercise_RegistrationPOMdesign`, `POM_Pattern_Task2`, `POM_Pattern_Task3`, or `Playwright-api-lab`.)*
+   *(Replace `<project-folder>` with `OHRM_POMSampleDesign`, `ATExercise_RegistrationPOMdesign`, `POM_Pattern_Task2`, `POM_Pattern_Task3`, `Playwright-api-lab`, or `SauceDemo_POM_Pattern`.)*
 
 2. **Install dependencies and Playwright browsers:**
    ```bash

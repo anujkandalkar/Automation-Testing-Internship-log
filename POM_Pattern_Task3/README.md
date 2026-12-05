@@ -11,8 +11,6 @@ POM_Pattern_Task3/
 ├── .github/
 │   └── workflows/
 │       └── playwright.yml                  # GitHub Actions CI workflow
-├── e2e/
-│   └── example.spec.js                     # Additional Playwright sample spec
 ├── tests/
 │   ├── BaseLibrary/
 │   │   └── BaseClass.spec.js               # Manual Chromium launch, context/page setup, navigation & close
